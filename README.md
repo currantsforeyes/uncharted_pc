@@ -21,6 +21,7 @@ code runs directly on your PC and the graphics are translated to Vulkan. Unpack 
 - Anti-aliasing with TAA, AMD FSR 3.1, AMD FSR 4, NVIDIA DLSS (DLAA) or Intel XeSS (any GPU).
 - Frame generation: AMD FSR 3 (any GPU) or NVIDIA DLSS (RTX 40 2x, RTX 50 up to 4x).
 - Keyboard, mouse and controller together, all remappable. Mouse look in all three games, aiming included (game versions 1.00 and 1.02).
+- Stereo, 5.1 or 7.1 sound: the games are told the real speaker layout (it follows the Windows setting, or pick it in the launcher).
 - Trophies: the games' own trophy lists, a notice in the game when one is earned, and a Trophies page in the launcher.
 - Button prompts show your keyboard and mouse keys while you play with them, Xbox buttons after
   input from an Xbox (or other) controller, and the PlayStation buttons after a PlayStation

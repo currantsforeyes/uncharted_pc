@@ -89,6 +89,7 @@ ASPECT_RATIOS = {'16:9': 16 / 9, '21:9': 64 / 27, '32:9': 32 / 9}
 SCREEN_WIDTHS = {('21:9', 1080): 2560, ('21:9', 1440): 3440, ('21:9', 1600): 3840, ('21:9', 1620): 3840,
                  ('21:9', 2160): 5120, ('32:9', 1080): 3840, ('32:9', 1440): 5120, ('32:9', 2160): 7680}
 MAX_RENDER_PIXELS = 5_800_000   # what the games' GPU memory holds: 3200x1800 starts, 4K does not (docs/resolution.md)
+SPEAKERS = [('auto', 'Automatic (the Windows speaker setup)'), ('2', 'Stereo'), ('6', '5.1 surround'), ('8', '7.1 surround')]
 SCALERS = [('fsr1', 'FSR 1 (AMD FidelityFX, sharp)'), ('bilinear', 'Smooth (bilinear)')]
 SHARPENING = [('off', 'Off'), ('1000', 'Low'), ('500', 'Medium'), ('250', 'High'), ('0', 'Maximum')]
 # Temporal anti-aliasing at the games' 1920x1080 (BB_UPSCALER): it takes the scene before the
@@ -166,6 +167,7 @@ APP_DEFAULTS = {'game_dir': '', 'game_dir_u1': '', 'game_dir_u2': '', 'game_dir_
                 'window_size': '1920x1080', 'render_height': '1080', 'aspect': '16:9', 'scaler': 'fsr1', 'sharpening': '500',
                 'skip_friends_notice': True,
                 'anti_aliasing': 'off', 'aa_sharpness': '0.2', 'frame_generation': 'off', 'low_latency': '0',
+                'speakers': 'auto',
                 'frame_gen_multiplier': '2', 'extra_env': '', 'close_on_play': False,
                 'mouse_look': True, 'mouse_sensitivity': '1.0', 'mouse_invert_y': False,
                 'pad_invert_y': False, 'pad_vibration': True, 'pad_vibration_strength': '100',
@@ -500,6 +502,8 @@ def game_environment(s, start=None):
         shape = parse_size(resolution)
         # A window of another shape than the picture would show bars: keep its height, take the picture's width.
         env['BB_WINDOW_SIZE'] = f'{round(window[1] * shape[0] / shape[1] / 2) * 2}x{window[1]}'
+    if str(s.get('speakers') or 'auto') != 'auto':
+        env['BB_SPEAKERS'] = str(s['speakers'])
     env['BB_FSR1'] = '1' if s.get('scaler', 'fsr1') == 'fsr1' else '0'
     sharpening = str(s.get('sharpening') or 'off')
     env['BB_RCAS'] = '0' if sharpening == 'off' else '1'
@@ -1839,6 +1843,11 @@ class Launcher:
                    'what you press shows sooner. It helps most when the GPU is the limit; the FPS '
                    'counter shows it when it is on.'))
         self.check(f, 'show_fps', _('Show the FPS counter'))
+        self.section(f, _('Audio'))
+        self.row(f, _('Speakers'), self.choice(f, 'speakers', SPEAKERS, 34),
+                 _('What the games are told the speakers are, which sets the choices in their Audio Output '
+                   'menu (stereo, 5.1, 7.1). Automatic follows the Windows speaker configuration of the '
+                   'default playback device; set it to 5.1 or 7.1 when the games only offer stereo.'))
 
     def build_controls(self):
         f = self.page('controls', _('Controls'),
