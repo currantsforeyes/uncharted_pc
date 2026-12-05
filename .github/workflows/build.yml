@@ -57,6 +57,7 @@ jobs:
             mingw-w64-clang-x86_64-robin-map
             mingw-w64-clang-x86_64-zydis
             mingw-w64-clang-x86_64-fmt
+            mingw-w64-clang-x86_64-llvm-tools
 
       # The runner checks out with core.autocrlf=true, which gives the FSR-Vulkan submodule CRLF
       # line endings; the .gitattributes added with 88f1646 keeps the patches applying.

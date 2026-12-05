@@ -32,6 +32,10 @@ MINGW*|MSYS*)
     if [[ $pgo == use && ! -f pgo/merged.profdata ]]; then
         echo 'BB_PGO=use needs pgo/merged.profdata.' >&2; exit 1
     fi
+    if [[ $pgo == use ]] && ! command -v llvm-profdata >/dev/null; then
+        echo 'PGO: llvm-profdata is missing (MSYS2: mingw-w64-clang-x86_64-llvm-tools); building without the profile.' >&2
+        pgo=off
+    fi
     # libc++ stamps its version into the names of its internal helpers (abi tag "nqe230103" =
     # 23.1.3): with any other clang (the GitHub runner updates MSYS2) none of them matched the
     # profile, two thirds of it (0.3.6.41's release build). The profile gets this compiler's
