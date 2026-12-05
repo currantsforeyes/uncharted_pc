@@ -21,11 +21,13 @@ class AddonTests(unittest.TestCase):
         cls.executables = {}
         for name in ('content', 'content_addons'):
             executable = cls.directory / (name + ('.exe' if os.name == 'nt' else ''))
-            subprocess.run([compiler, '-std=c11', '-D_GNU_SOURCE', '-DNDEBUG', '-O2',
-                            '-Wall', '-Wextra', '-Werror', '-I' + str(ROOT / 'src'),
-                            str(ROOT / 'tests' / ('test_' + name + '.c')),
-                            str(ROOT / 'src/runtime_content.c'), '-o', str(executable)],
-                           check=True, capture_output=True, text=True, timeout=60)
+            result = subprocess.run([compiler, '-std=c11', '-D_GNU_SOURCE', '-DNDEBUG', '-O2',
+                                     '-Wall', '-Wextra', '-Werror', '-I' + str(ROOT / 'src'),
+                                     str(ROOT / 'tests' / ('test_' + name + '.c')),
+                                     str(ROOT / 'src/runtime_content.c'), '-o', str(executable)],
+                                    capture_output=True, text=True, timeout=60)
+            if result.returncode:
+                raise AssertionError(f'{name} did not compile with {compiler}:\n{result.stderr}')
             cls.executables[name] = executable
 
     def test_existing_base_profile_behavior(self):
