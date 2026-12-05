@@ -32,8 +32,8 @@ MINGW*|MSYS*)
     if [[ $pgo == use && ! -f pgo/merged.profdata ]]; then
         echo 'BB_PGO=use needs pgo/merged.profdata.' >&2; exit 1
     fi
-    if [[ $pgo == use ]] && ! command -v llvm-profdata >/dev/null; then
-        echo 'PGO: llvm-profdata is missing (MSYS2: mingw-w64-clang-x86_64-llvm-tools); building without the profile.' >&2
+    if [[ $pgo == use ]] && { ! command -v llvm-profdata >/dev/null || ! command -v awk >/dev/null; }; then
+        echo 'PGO: llvm-profdata or awk is missing (MSYS2: mingw-w64-clang-x86_64-llvm-tools and gawk); building without the profile.' >&2
         pgo=off
     fi
     # libc++ stamps its version into the names of its internal helpers (abi tag "nqe230103" =
@@ -69,7 +69,12 @@ MINGW*|MSYS*)
         -DCMAKE_C_FLAGS_RELWITHDEBINFO="$opt" -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="$opt" >/dev/null
     echo "GPU library and loader: LTO ${BB_LTO:-OFF}, PGO $pgo, -O${BB_OPT:-2}"
     if ! ninja -C out/gpu bb-probe bb-gpu-capabilities bb-play > out/gpu-build.log 2>&1; then
-        awk 'substr($0, 1, 1) != "["' out/gpu-build.log | tail -40 >&2 || true
+        mapfile -t build_lines < out/gpu-build.log || true
+        start=$(( ${#build_lines[@]} > 40 ? ${#build_lines[@]} - 40 : 0 ))
+        for ((i = start; i < ${#build_lines[@]}; ++i)); do
+            [[ ${build_lines[i]} == \[* ]] && continue
+            printf '%s\n' "${build_lines[i]}" >&2
+        done
         echo 'Build failed (full log: out/gpu-build.log)' >&2; exit 1
     fi
     cp out/gpu/bb-probe.exe out/gpu/bb-gpu-capabilities.exe out/gpu/bb-play.exe out/

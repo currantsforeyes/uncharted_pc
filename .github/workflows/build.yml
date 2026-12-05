@@ -38,6 +38,7 @@ jobs:
             mingw-w64-clang-x86_64-git
             patch
             coreutils
+            gawk
             mingw-w64-clang-x86_64-sdl3
             mingw-w64-clang-x86_64-ffmpeg
             mingw-w64-clang-x86_64-vulkan-headers
