@@ -63,7 +63,8 @@ jobs:
       # The runner checks out with core.autocrlf=true, which gives the FSR-Vulkan submodule CRLF
       # line endings; the .gitattributes added with 88f1646 keeps the patches applying.
       - name: Build
-        run: bash -x build.sh
+        # The job proves the tree compiles; PGO needs the profile tooling and is a local choice.
+        run: BB_PGO=off bash -x build.sh
 
       - name: Build log
         if: always()
