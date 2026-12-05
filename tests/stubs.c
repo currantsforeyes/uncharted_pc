@@ -59,3 +59,6 @@ __attribute__((weak, noreturn)) void runtime_quit(int code) {
 void bbgpu_trophy_notify(int grade, const char *game, const char *name, const void *png, uint64_t size) {
     (void)grade; (void)game; (void)name; (void)png; (void)size;
 }
+
+/* Low latency mode samples the input when the GPU is ready for the next frame (runtime_pad.c). */
+void bbgpu_input_sample(void) {}

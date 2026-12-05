@@ -25,6 +25,9 @@ fixes - except the items listed below.
   upstream sync cannot silently turn a fix off.
 - **Red zone**: the link-time tables (#403) plus the runtime patch of #559, which covers builds
   without a table.
+- **Extras from upstream's own backlog**: low latency mode (NVIDIA Reflex / AMD Anti-Lag 2, Display
+  page), speaker-layout reporting and the audio fallback chain (Display -> Speakers), the Nathan
+  Drake Pack AppContent matching (#839) and Menu/bracket key capture (#809).
 
 ## Merging upstream
 
@@ -74,9 +77,14 @@ renderer.
 
 ## Not carried
 
-- Low latency mode (NVIDIA Reflex / AMD Anti-Lag 2) - upstream 0.3.14; it needs the overlay's
-  display page reworked on top of this fork's launcher.
-- PGO builds - upstream 0.3.14; the committed profile is tied to the upstream toolchain and
-  libc++ version, so it has to be re-recorded here (`BB_PGO=generate`) before it can be used.
-- The speaker-layout reporting (`BB_SPEAKERS`, 5.1/7.1) and the audio fallback chain - upstream
-  0.3.14; they build on audio port code this fork does not have yet.
+- Raw mouse aiming for the US 1.02 builds (#561, #818): this fork's dumps are EU 1.02, where mouse
+  look comes from #348, and the PR's offsets are US-only.
+
+## Build notes
+
+- **PGO**: `build.sh` uses `pgo/merged.profdata` by default (upstream's profile). On this tree about
+  43% of the profiled functions do not match (different compiler and a year of changes), which only
+  means those compile without profile data; `BB_PGO=off` turns it off, `BB_OPT=3` raises the
+  optimisation level.
+- The shader cache is keyed by `ShaderBinaryVersion() = 14 | (ReadConst window << 8)`, so changing
+  `BB_READCONST_WINDOW_DWORDS` rebuilds it.
