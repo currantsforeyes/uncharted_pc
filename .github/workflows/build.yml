@@ -37,6 +37,7 @@ jobs:
             mingw-w64-clang-x86_64-pkgconf
             mingw-w64-clang-x86_64-git
             patch
+            coreutils
             mingw-w64-clang-x86_64-sdl3
             mingw-w64-clang-x86_64-ffmpeg
             mingw-w64-clang-x86_64-vulkan-headers
@@ -62,7 +63,16 @@ jobs:
       - name: Build
         run: bash build.sh
 
+      - name: Build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-build-log
+          path: out/gpu-build.log
+          if-no-files-found: ignore
+
       - name: Keep bb-probe.exe
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bb-probe-windows
