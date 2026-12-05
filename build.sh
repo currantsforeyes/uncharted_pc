@@ -77,7 +77,10 @@ MINGW*|MSYS*)
         done
         echo 'Build failed (full log: out/gpu-build.log)' >&2; exit 1
     fi
-    cp out/gpu/bb-probe.exe out/gpu/bb-gpu-capabilities.exe out/gpu/bb-play.exe out/
+    if [[ -z ${BB_NO_COPY:-} ]]; then
+        cp out/gpu/bb-probe.exe out/gpu/bb-gpu-capabilities.exe out/gpu/bb-play.exe out/ ||
+            { echo 'could not copy the built executables into out/' >&2; exit 1; }
+    fi
     if [[ $pgo == use ]]; then
         # How far the code has moved from the profile: clang's per-file counts of functions
         # changed since it was recorded (out of date) or added (no data). Only the files

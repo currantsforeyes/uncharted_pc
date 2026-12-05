@@ -63,8 +63,9 @@ jobs:
       # The runner checks out with core.autocrlf=true, which gives the FSR-Vulkan submodule CRLF
       # line endings; the .gitattributes added with 88f1646 keeps the patches applying.
       - name: Build
-        # The job proves the tree compiles; PGO needs the profile tooling and is a local choice.
-        run: BB_PGO=off bash -x build.sh
+        # The job proves the tree compiles; PGO needs the profile tooling and is a local choice,
+        # and BB_NO_COPY leaves the executables in out/gpu (the runner's shell has no cp).
+        run: BB_PGO=off BB_NO_COPY=1 bash build.sh
 
       - name: Build log
         if: always()
@@ -79,5 +80,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bb-probe-windows
-          path: out/bb-probe.exe
+          path: out/gpu/bb-probe.exe
           if-no-files-found: error
