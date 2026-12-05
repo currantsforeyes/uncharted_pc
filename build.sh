@@ -109,7 +109,11 @@ MINGW*|MSYS*)
                  }
              }' out/gpu-build.log || exit 1
     fi
-    echo "Built $PWD/out/bb-probe.exe"
+    if [[ -z ${BB_NO_COPY:-} ]]; then
+        echo "Built $PWD/out/bb-probe.exe"
+    else
+        echo "Built $PWD/out/gpu/bb-probe.exe (BB_NO_COPY: not copied into out/)"
+    fi
     exit 0
     ;;
 esac
