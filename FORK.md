@@ -4,9 +4,10 @@ A Windows build of the Uncharted: The Nathan Drake Collection port, kept in step
 [Supermedo/uncharted_pc](https://github.com/Supermedo/uncharted_pc) (upstream) and carrying a
 different launcher plus a few fixes that are not upstream.
 
-Upstream base: **v0.3.15** (November 2026). Everything upstream ships for the engine is merged
-here - crash and freeze fixes, the U3 sinking-character fix, early submit, the texture and
-checkpoint fixes - except the items listed below.
+Upstream base: **v0.3.16** (November 2026). Everything upstream ships for the engine is merged
+here - crash and freeze fixes, the U3 sinking-character fix, early submit, the compute-ring
+raycaster for U1 and the U2 lighting speed-up, video memory give-back, the texture/checkpoint
+fixes - except the items listed below.
 
 ## What this fork has on top of upstream
 
@@ -65,7 +66,11 @@ modules that need them.
 
 `.github/workflows/tests.yml` runs the Python suite on windows-latest and ubuntu-latest and the C
 tests on MSYS2 CLANG64; it needs Actions enabled for the repository (Settings -> Actions ->
-General).
+General). `.github/workflows/build.yml` is the full Windows build (the GPU library included) and
+is manual on purpose - run it after each upstream sync, since it is the only job that compiles the
+renderer.
+
+`TESTING.md` lists the places in the games to check for each fix this fork carries.
 
 ## Not carried
 
