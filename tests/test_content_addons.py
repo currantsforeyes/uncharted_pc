@@ -18,6 +18,14 @@ class AddonTests(unittest.TestCase):
         cls.work = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.work.cleanup)
         cls.directory = Path(cls.work.name)
+        # The runtime's headers include <unistd.h>; a native Windows clang (the runner's LLVM)
+        # cannot find it, only the MSYS2 toolchain can. Skip rather than fail on that.
+        probe = cls.directory / 'probe.c'
+        probe.write_text('#include <unistd.h>\nint main(void) { return 0; }\n')
+        check = subprocess.run([compiler, '-std=c11', str(probe), '-o', str(cls.directory / 'probe')],
+                               capture_output=True, text=True, timeout=60)
+        if check.returncode:
+            raise unittest.SkipTest(f'{compiler} cannot find <unistd.h> (use the MSYS2 toolchain)')
         cls.executables = {}
         for name in ('content', 'content_addons'):
             executable = cls.directory / (name + ('.exe' if os.name == 'nt' else ''))
