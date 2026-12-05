@@ -62,7 +62,7 @@ jobs:
       # The runner checks out with core.autocrlf=true, which gives the FSR-Vulkan submodule CRLF
       # line endings; the .gitattributes added with 88f1646 keeps the patches applying.
       - name: Build
-        run: bash build.sh
+        run: bash -x build.sh
 
       - name: Build log
         if: always()
