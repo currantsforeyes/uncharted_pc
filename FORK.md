@@ -4,10 +4,10 @@ A Windows build of the Uncharted: The Nathan Drake Collection port, kept in step
 [Supermedo/uncharted_pc](https://github.com/Supermedo/uncharted_pc) (upstream) and carrying a
 different launcher plus a few fixes that are not upstream.
 
-Upstream base: **v0.3.16** (November 2026). Everything upstream ships for the engine is merged
-here - crash and freeze fixes, the U3 sinking-character fix, early submit, the compute-ring
-raycaster for U1 and the U2 lighting speed-up, video memory give-back, the texture/checkpoint
-fixes - except the items listed below.
+Upstream base: **v0.3.17** (December 2026). Everything upstream ships for the engine is merged
+here - the launcher-styled in-game menu with Saves and Checkpoints pages (checkpoint jumps on a
+practice copy), the cutscene-freeze fix, the one-file shader cache (`shaders.pack`) and pipeline
+binaries, the U1/U2/U3 speed-ups and the crash/freeze fixes - except the items listed below.
 
 ## What this fork has on top of upstream
 
@@ -27,7 +27,8 @@ fixes - except the items listed below.
   without a table.
 - **Extras from upstream's own backlog**: low latency mode (NVIDIA Reflex / AMD Anti-Lag 2, Display
   page), speaker-layout reporting and the audio fallback chain (Display -> Speakers), the Nathan
-  Drake Pack AppContent matching (#839) and Menu/bracket key capture (#809).
+  Drake Pack AppContent matching (#839), Menu/bracket key capture (#809) and the #905/#906 fixes
+  (movie letterbox canvas, U1 string-intern clamp) with their 0.3.17 follow-ups.
 
 ## Merging upstream
 
@@ -86,5 +87,6 @@ renderer.
   43% of the profiled functions do not match (different compiler and a year of changes), which only
   means those compile without profile data; `BB_PGO=off` turns it off, `BB_OPT=3` raises the
   optimisation level.
-- The shader cache is keyed by `ShaderBinaryVersion() = 14 | (ReadConst window << 8)`, so changing
-  `BB_READCONST_WINDOW_DWORDS` rebuilds it.
+- The shader cache (now one file, `shaders.pack`, in the per-GPU cache folder) is keyed by
+  `ShaderBinaryVersion()`, 16 in 0.3.17 plus bits for the LDS fixes and the ReadConst window, so
+  changing `BB_READCONST_WINDOW_DWORDS` or taking an upstream shader change rebuilds it.
