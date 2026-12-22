@@ -60,7 +60,8 @@ echo "C tests: Atrac9 objects: ${#atrac9[@]} of ${#atrac9_sources[@]} sources"
 runtime=(src/runtime.c src/runtime_memory.c src/runtime_thread.c src/runtime_fiber.c
          src/runtime_mutex.c src/runtime_sema.c src/runtime_rwlock.c src/runtime_kernel.c
          src/runtime_file.c src/runtime_savedata.c src/runtime_rtc.c src/runtime_time.c
-         src/runtime_content.c src/runtime_services.c src/runtime_trophy.c src/compat_win.c tests/stubs.c)
+         src/runtime_content.c src/runtime_services.c src/runtime_trophy.c src/runtime_checkpoint.c
+         src/compat_win.c tests/stubs.c)
 pkg_includes=()
 if [[ $minimal != 1 ]] && { ! command -v pkg-config >/dev/null ||
         ! pkg-config --exists sdl3 libavcodec libavutil libavformat; }; then

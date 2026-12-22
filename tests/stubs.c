@@ -62,3 +62,6 @@ void bbgpu_trophy_notify(int grade, const char *game, const char *name, const vo
 
 /* Low latency mode samples the input when the GPU is ready for the next frame (runtime_pad.c). */
 void bbgpu_input_sample(void) {}
+
+/* The checkpoint jumps start their practice save in the overlay's saves code (bbport_saves.cpp). */
+int bbport_saves_start_practice(void) { return 0; }

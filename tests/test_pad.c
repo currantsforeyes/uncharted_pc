@@ -20,6 +20,20 @@ int bbgpu_mouse_sample(float *dx, float *dy, uint32_t *buttons, int *wheel) {
 int bbgpu_camera_yaw(float *yaw, double *age) { (void)yaw; (void)age; return 0; }
 void bbgpu_prompts_controller(int device) { (void)device; }
 void bbgpu_input_sample(void) {}
+/* runtime_memory_is_mapped lives in runtime_memory.c, which this test does not link. */
+int runtime_memory_is_mapped(uintptr_t address, uint64_t size) { (void)address; (void)size; return 0; }
+/* The checkpoint-jump frame callbacks live in runtime_checkpoint.c, which this test does not link. */
+#define CHECKPOINT_FRAME_STUB(name) \
+    void __attribute__((ms_abi)) name(uint64_t rdi, uint64_t rsi, uint64_t image, \
+                                      uint64_t r14, const RuntimeGuestRegs *regs) { \
+        (void)rdi; (void)rsi; (void)image; (void)r14; (void)regs; \
+    }
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_eu)
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_us)
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_u1_eu)
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_u1_us)
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_u2_eu)
+CHECKPOINT_FRAME_STUB(runtime_checkpoint_frame_u2_us)
 uintptr_t runtime_lookup(const RuntimeExport *table, size_t count, const char *name) {
     (void)table; (void)count; (void)name;
     return 0;
